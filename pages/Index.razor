@@ -1,0 +1,30 @@
+@using Microsoft.AspNetCore.Components.Forms
+@page "/user"
+<EditForm Model="@user" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <label for="username">Username:</label>
+    <InputText id="username" @bind-Value="user.Username" />
+
+    <label for="email">Email:</label>
+    <InputText id="email" @bind-Value="user.Email" />
+
+    <button type="submit">Submit</button>
+</EditForm>
+
+@code {
+    private UserModel user = new UserModel();
+
+    private void HandleValidSubmit()
+    {
+        // Here you can sanitize inputs and call your repository
+        Console.WriteLine($"Username: {user.Username}, Email: {user.Email}");
+    }
+
+    public class UserModel
+    {
+        public string? Username { get; set; }
+        public string? Email { get; set; }
+    }
+}

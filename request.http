@@ -1,0 +1,53 @@
+### Register a new user
+POST http://localhost:5041/submit
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "email": "test@example.com",
+  "password": "SecurePass123!",
+  "role": "user"
+}
+
+### Register an admin user
+POST http://localhost:5041/register
+Content-Type: application/json
+
+{
+  "username": "adminuser",
+  "email": "admin@example.com",
+  "password": "AdminPass!",
+  "role": "admin"
+}
+
+### Login with valid credentials
+POST http://localhost:5041/login
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "SecurePass123!"
+}
+
+### Login with invalid credentials
+POST http://localhost:5041/login
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "WrongPassword"
+}
+
+// Authorization Requests
+
+### Access user dashboard (requires login)
+GET http://localhost:5041/dashboard
+Authorization: Bearer 
+
+### Access admin dashboard (requires admin role)
+GET http://localhost:5041/admin/dashboard
+Authorization: Bearer 
+
+### Attempt unauthorized access with normal user token
+GET http://localhost:5041/admin/dashboard
+Authorization: Bearer 
