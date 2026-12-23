@@ -1,0 +1,27 @@
+@inherits LayoutComponentBase
+@using Microsoft.AspNetCore.Components.Web
+
+<div class="app-shell">
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l7 3v5c0 4.5-3 8.1-7 10-4-1.9-7-5.5-7-10V6l7-3z" />
+                    <path d="M9.2 12.2l2 2 3.7-4" />
+                </svg>
+            </span>
+            <span class="brand-text">SafeVault</span>
+        </a>
+        <span class="top-badge">Secure by design</span>
+    </header>
+
+    <main class="page-content">
+        @Body
+    </main>
+
+    <footer class="footer">
+        <span>SafeVault account security demo</span>
+        <span class="footer-sep">/</span>
+        <span>Parameterized SQL, BCrypt, JWT, strict input validation</span>
+    </footer>
+</div>

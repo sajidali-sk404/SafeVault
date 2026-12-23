@@ -50,3 +50,15 @@ C:\Coursera Courses\Full Stack web\Security and Authentication 8\SafeVault\obj\D
 C:\Coursera Courses\Full Stack web\Security and Authentication 8\SafeVault\obj\Debug\net9.0\SafeVault.genruntimeconfig.cache
 C:\Coursera Courses\Full Stack web\Security and Authentication 8\SafeVault\obj\Debug\net9.0\ref\SafeVault.dll
 C:\Coursera Courses\Full Stack web\Security and Authentication 8\SafeVault\bin\Debug\net9.0\BCrypt.Net-Next.dll
+C:\Coursera Courses\Full Stack web\Security and Authentication 8\SafeVault\obj\Debug\net9.0\SafeVault.sourcelink.json
+C:\Coursera Courses\Full Stack web\Security and Authentication 8\SafeVault\obj\Debug\net9.0\swae.build.ex.cache
+C:\Coursera Courses\Full Stack web\Security and Authentication 8\SafeVault\bin\Debug\net9.0\SafeVault.staticwebassets.runtime.json
+C:\Coursera Courses\Full Stack web\Security and Authentication 8\SafeVault\bin\Debug\net9.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Coursera Courses\Full Stack web\Security and Authentication 8\SafeVault\bin\Debug\net9.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Coursera Courses\Full Stack web\Security and Authentication 8\SafeVault\bin\Debug\net9.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Coursera Courses\Full Stack web\Security and Authentication 8\SafeVault\bin\Debug\net9.0\Microsoft.IdentityModel.Logging.dll
+C:\Coursera Courses\Full Stack web\Security and Authentication 8\SafeVault\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.dll
+C:\Coursera Courses\Full Stack web\Security and Authentication 8\SafeVault\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Coursera Courses\Full Stack web\Security and Authentication 8\SafeVault\bin\Debug\net9.0\Microsoft.IdentityModel.Tokens.dll
+C:\Coursera Courses\Full Stack web\Security and Authentication 8\SafeVault\bin\Debug\net9.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Coursera Courses\Full Stack web\Security and Authentication 8\SafeVault\obj\Debug\net9.0\compressed\60tttyn7dd-{0}-m7a47d3zex-m7a47d3zex.gz

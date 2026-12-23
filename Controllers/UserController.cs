@@ -1,47 +1,85 @@
 // Controllers/UserController.cs
+using System.Security.Claims;
+using System.Security.Cryptography;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-public class UserController : Controller
+[ApiController]
+public class UserController : ControllerBase
 {
-    private readonly UserRepository _userRepository;
+    private readonly AuthService _authService;
+    private readonly ILogger<UserController>? _logger;
 
-    public UserController(UserRepository userRepository)
+    public UserController(IUserRepository userRepository, ILogger<UserController>? logger = null)
     {
-        _userRepository = userRepository;
+        _authService = new AuthService(userRepository);
+        _logger = logger;
     }
 
     [HttpPost("/submit")]
-    public IActionResult Submit(string username, string email)
+    public IActionResult Submit([FromBody] SubmitRequest? request)
+    {
+        if (request is null)
+            return BadRequest(new { error = "Request body is required." });
+
+        var username = request.Username ?? string.Empty;
+        var email = request.Email ?? string.Empty;
+        var password = string.IsNullOrEmpty(request.Password)
+            ? GenerateRandomPassword()
+            : request.Password;
+
+        return Submit(username, email, password);
+    }
+
+    [NonAction]
+    public IActionResult Submit(string username, string email, string? password = null)
     {
         try
         {
-            // 1. Sanitize inputs
-            string safeUsername = InputValidator.SanitizeUsername(username);
-            string safeEmail = InputValidator.SanitizeEmail(email);
-            string passwordHash = BCrypt.Net.BCrypt.HashPassword("defaultPassword");
-            string role = "user";
+            var userPassword = string.IsNullOrEmpty(password) ? GenerateRandomPassword() : password;
 
-            if (string.IsNullOrWhiteSpace(username))
-                return BadRequest("Invalid input: Username cannot be empty.");
+            // Public submissions are always created with the least-privileged role.
+            var user = _authService.CreateUser(username, email, userPassword, "user");
 
-            if (string.IsNullOrWhiteSpace(email))
-                return BadRequest("Invalid input: Email cannot be empty.");
-
-            // 2. Store securely in DB
-            _userRepository.AddUser(safeUsername, safeEmail, passwordHash, role);
-
-            // 3. Return success response
-            return Ok("User saved securely!");
+            return Ok(
+                new
+                {
+                    message = "User saved securely!",
+                    user = new { username = user.Username, email = user.Email, role = user.Role },
+                }
+            );
         }
         catch (ArgumentException ex)
         {
-            // Input validation failed
-            return BadRequest($"Invalid input: {ex.Message}");
+            return BadRequest(new { error = ex.Message });
+        }
+        catch (InvalidOperationException ex)
+        {
+            return Conflict(new { error = ex.Message });
         }
         catch (Exception ex)
         {
-            // General error handling
-            return StatusCode(500, $"Server error: {ex.Message}");
+            _logger?.LogError(ex, "Unexpected error while submitting a user.");
+            return StatusCode(500, new { error = "An unexpected error occurred." });
         }
+    }
+
+    [HttpGet("/dashboard")]
+    [Authorize]
+    public IActionResult Dashboard()
+    {
+        return Ok(
+            new
+            {
+                message = "Welcome to your dashboard.",
+                username = User.Identity?.Name,
+                role = User.FindFirstValue(ClaimTypes.Role),
+            }
+        );
+    }
+
+    private static string GenerateRandomPassword()
+    {
+        return Convert.ToBase64String(RandomNumberGenerator.GetBytes(24)) + "aA1!";
     }
 }

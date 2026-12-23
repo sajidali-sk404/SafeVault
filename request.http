@@ -1,27 +1,28 @@
-### Register a new user
-POST http://localhost:5041/submit
+@SafeVault_HostAddress = http://localhost:5041
+@token = paste-jwt-token-here
+
+### Submit a user (legacy endpoint, JSON body)
+POST {{SafeVault_HostAddress}}/submit
 Content-Type: application/json
 
 {
   "username": "testuser",
   "email": "test@example.com",
-  "password": "SecurePass123!",
-  "role": "user"
+  "password": "SecurePass123!"
 }
 
-### Register an admin user
-POST http://localhost:5041/register
+### Register a new user
+POST {{SafeVault_HostAddress}}/register
 Content-Type: application/json
 
 {
-  "username": "adminuser",
-  "email": "admin@example.com",
-  "password": "AdminPass!",
-  "role": "admin"
+  "username": "testuser",
+  "email": "test@example.com",
+  "password": "SecurePass123!"
 }
 
-### Login with valid credentials
-POST http://localhost:5041/login
+### Login with valid credentials (returns a JWT)
+POST {{SafeVault_HostAddress}}/login
 Content-Type: application/json
 
 {
@@ -30,7 +31,7 @@ Content-Type: application/json
 }
 
 ### Login with invalid credentials
-POST http://localhost:5041/login
+POST {{SafeVault_HostAddress}}/login
 Content-Type: application/json
 
 {
@@ -38,16 +39,14 @@ Content-Type: application/json
   "password": "WrongPassword"
 }
 
-// Authorization Requests
+### Access user dashboard (requires a valid JWT)
+GET {{SafeVault_HostAddress}}/dashboard
+Authorization: Bearer {{token}}
 
-### Access user dashboard (requires login)
-GET http://localhost:5041/dashboard
-Authorization: Bearer 
+### Access admin dashboard (requires an admin JWT)
+GET {{SafeVault_HostAddress}}/admin/dashboard
+Authorization: Bearer {{token}}
 
-### Access admin dashboard (requires admin role)
-GET http://localhost:5041/admin/dashboard
-Authorization: Bearer 
-
-### Attempt unauthorized access with normal user token
-GET http://localhost:5041/admin/dashboard
-Authorization: Bearer 
+### User page (Blazor UI)
+GET {{SafeVault_HostAddress}}/
+Accept: text/html
